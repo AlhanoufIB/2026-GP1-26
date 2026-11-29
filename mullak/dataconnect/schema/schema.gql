@@ -20,7 +20,6 @@ type User @table(name: "users", key: "id") {
   phoneVerified: Boolean! @default(value: false)
   bOwnerFlag: Boolean! @default(value: false)   # acts as business owner
   pOwnerFlag: Boolean! @default(value: false)   # acts as property owner
-  savedPropertyIds: [UUID!] @default(value: []) # properties this user saved (business owner "saves" Property)
 }
 # BUSINESS_OWNER / PROPERTY_OWNER subtypes: represented by the two flags
 # above (mandatory, overlapping specialization). Foreign keys that the
@@ -54,6 +53,19 @@ type Image @table(name: "images") @unique(fields: ["property", "displayOrder"]) 
   imageUrl: String! @col(dataType: "varchar(500)")   # Firebase Storage download URL
   displayOrder: Int!             # >= 1, unique per property
   uploadedAt: Timestamp! @default(expr: "request.time")
+}
+
+
+# ---------- SAVED_PROPERTY ----------
+# The many-to-many "Saves" relationship (Business Owner 0..* -- 0..* Property)
+# as its own table, as in the relational schema (4.4.1).
+# Primary key = (businessOwnerId, propertyId), so a property can be saved
+# only once by the same user.
+# savedAt is only used to show the saved list newest first.
+type SavedProperty @table(name: "saved_properties", key: ["businessOwner", "property"]) {
+  businessOwner: User!           # business owner who saved it (FK)
+  property: Property!            # the saved property (FK)
+  savedAt: Timestamp! @default(expr: "request.time")
 }
 
 
@@ -119,4 +131,4 @@ type Notification @table(name: "notifications") {
   type: String! @col(dataType: "varchar(50)")      # new message | new match | price change
   content: String! @col(dataType: "varchar(500)")
   isRead: Boolean! @default(value: false)          # yes = true, no = false
-}
+}

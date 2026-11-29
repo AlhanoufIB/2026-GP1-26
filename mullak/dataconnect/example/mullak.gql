@@ -147,7 +147,11 @@ mutation DeleteMyPropertyImages($propertyId: UUID!) @auth(level: USER) {
   )
 }
 
-mutation DeleteMyProperty($id: UUID!) @auth(level: USER) {
+mutation DeleteMyProperty($id: UUID!) @auth(level: USER) @transaction {
+  # remove it from everyone's saved list first (saved_properties points at it)
+  savedProperty_deleteMany(
+    where: { propertyId: { eq: $id }, property: { ownerId: { eq_expr: "auth.uid" } } }
+  )
   property_deleteMany(
     where: { id: { eq: $id }, ownerId: { eq_expr: "auth.uid" } }
   )
@@ -243,24 +247,30 @@ query ListMessages($chatId: UUID!) @auth(level: USER) {
 }
 
 # ---------------- SAVED PROPERTIES ----------------
-# "saves" (Business Owner 0..* -- 0..* Property) is stored as a list of
-# property ids on the user's own row: users.savedPropertyIds.
+# "saves" (Business Owner 0..* -- 0..* Property) is stored in its own
+# table: saved_properties (businessOwnerId, propertyId).
 
 mutation SaveProperty($propertyId: UUID!) @auth(level: USER) {
-  user_update(key: { id_expr: "auth.uid" }, data: {
-    savedPropertyIds_update: { add: [$propertyId] }   # add = no duplicates
+  # upsert = saving the same property twice keeps one row (no duplicates)
+  savedProperty_upsert(data: {
+    businessOwnerId_expr: "auth.uid"
+    propertyId: $propertyId
   })
 }
 
 mutation UnsaveProperty($propertyId: UUID!) @auth(level: USER) {
-  user_update(key: { id_expr: "auth.uid" }, data: {
-    savedPropertyIds_update: { remove: [$propertyId] }
+  savedProperty_delete(key: {
+    businessOwnerId_expr: "auth.uid"
+    propertyId: $propertyId
   })
 }
 
 query GetMySavedPropertyIds @auth(level: USER) {
-  user(key: { id_expr: "auth.uid" }) {
-    savedPropertyIds
+  savedProperties(
+    where: { businessOwnerId: { eq_expr: "auth.uid" } }
+    orderBy: [{ savedAt: DESC }]   # newest first
+  ) {
+    propertyId
   }
 }
 
@@ -349,4 +359,4 @@ mutation CreateRecommendation(
     explanation: $explanation
     rank: $rank
   })
-}
+}

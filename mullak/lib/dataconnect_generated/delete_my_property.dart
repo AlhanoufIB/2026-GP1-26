@@ -19,9 +19,11 @@ class DeleteMyPropertyVariablesBuilder {
 
 @immutable
 class DeleteMyPropertyData {
+  final int savedProperty_deleteMany;
   final int property_deleteMany;
   DeleteMyPropertyData.fromJson(dynamic json):
   
+  savedProperty_deleteMany = nativeFromJson<int>(json['savedProperty_deleteMany']),
   property_deleteMany = nativeFromJson<int>(json['property_deleteMany']);
   @override
   bool operator ==(Object other) {
@@ -33,20 +35,23 @@ class DeleteMyPropertyData {
     }
 
     final DeleteMyPropertyData otherTyped = other as DeleteMyPropertyData;
-    return property_deleteMany == otherTyped.property_deleteMany;
+    return savedProperty_deleteMany == otherTyped.savedProperty_deleteMany && 
+    property_deleteMany == otherTyped.property_deleteMany;
     
   }
   @override
-  int get hashCode => property_deleteMany.hashCode;
+  int get hashCode => Object.hashAll([savedProperty_deleteMany.hashCode, property_deleteMany.hashCode]);
   
 
   Map<String, dynamic> toJson() {
     Map<String, dynamic> json = {};
+    json['savedProperty_deleteMany'] = nativeToJson<int>(savedProperty_deleteMany);
     json['property_deleteMany'] = nativeToJson<int>(property_deleteMany);
     return json;
   }
 
   DeleteMyPropertyData({
+    required this.savedProperty_deleteMany,
     required this.property_deleteMany,
   });
 }

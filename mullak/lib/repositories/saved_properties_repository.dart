@@ -3,8 +3,8 @@ import 'package:flutter/foundation.dart';
 import '../dataconnect_generated/generated.dart';
 
 /// The business owner's saved properties ("saves": Business Owner 0..* --
-/// 0..* Property), stored in the database as users.savedPropertyIds
-/// (a list column on the signed-in user's own row).
+/// 0..* Property), stored in the database in the saved_properties table
+/// (one row per business owner + property).
 /// Screens listen to it, so they update the moment something is saved.
 class SavedPropertiesRepository extends ChangeNotifier {
   static final SavedPropertiesRepository instance =
@@ -25,10 +25,11 @@ class SavedPropertiesRepository extends ChangeNotifier {
       final result = await _db
           .getMySavedPropertyIds()
           .execute();
-      final ids = result.data.user?.savedPropertyIds ?? const <String>[];
+      // the query already returns them newest first (orderBy savedAt DESC)
+      final ids = result.data.savedProperties.map((s) => s.propertyId);
       _savedIds
         ..clear()
-        ..addAll(ids.reversed); // database adds at the end -> newest first
+        ..addAll(ids);
       notifyListeners();
     } catch (e) {
       debugPrint('Could not load saved properties: $e');

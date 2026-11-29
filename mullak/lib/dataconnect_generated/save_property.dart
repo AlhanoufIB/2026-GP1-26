@@ -18,11 +18,13 @@ class SavePropertyVariablesBuilder {
 }
 
 @immutable
-class SavePropertyUserUpdate {
-  final String id;
-  SavePropertyUserUpdate.fromJson(dynamic json):
+class SavePropertySavedPropertyUpsert {
+  final String businessOwnerId;
+  final String propertyId;
+  SavePropertySavedPropertyUpsert.fromJson(dynamic json):
   
-  id = nativeFromJson<String>(json['id']);
+  businessOwnerId = nativeFromJson<String>(json['businessOwnerId']),
+  propertyId = nativeFromJson<String>(json['propertyId']);
   @override
   bool operator ==(Object other) {
     if(identical(this, other)) {
@@ -32,31 +34,34 @@ class SavePropertyUserUpdate {
       return false;
     }
 
-    final SavePropertyUserUpdate otherTyped = other as SavePropertyUserUpdate;
-    return id == otherTyped.id;
+    final SavePropertySavedPropertyUpsert otherTyped = other as SavePropertySavedPropertyUpsert;
+    return businessOwnerId == otherTyped.businessOwnerId && 
+    propertyId == otherTyped.propertyId;
     
   }
   @override
-  int get hashCode => id.hashCode;
+  int get hashCode => Object.hashAll([businessOwnerId.hashCode, propertyId.hashCode]);
   
 
   Map<String, dynamic> toJson() {
     Map<String, dynamic> json = {};
-    json['id'] = nativeToJson<String>(id);
+    json['businessOwnerId'] = nativeToJson<String>(businessOwnerId);
+    json['propertyId'] = nativeToJson<String>(propertyId);
     return json;
   }
 
-  SavePropertyUserUpdate({
-    required this.id,
+  SavePropertySavedPropertyUpsert({
+    required this.businessOwnerId,
+    required this.propertyId,
   });
 }
 
 @immutable
 class SavePropertyData {
-  final SavePropertyUserUpdate? user_update;
+  final SavePropertySavedPropertyUpsert savedProperty_upsert;
   SavePropertyData.fromJson(dynamic json):
   
-  user_update = json['user_update'] == null ? null : SavePropertyUserUpdate.fromJson(json['user_update']);
+  savedProperty_upsert = SavePropertySavedPropertyUpsert.fromJson(json['savedProperty_upsert']);
   @override
   bool operator ==(Object other) {
     if(identical(this, other)) {
@@ -67,23 +72,21 @@ class SavePropertyData {
     }
 
     final SavePropertyData otherTyped = other as SavePropertyData;
-    return user_update == otherTyped.user_update;
+    return savedProperty_upsert == otherTyped.savedProperty_upsert;
     
   }
   @override
-  int get hashCode => user_update.hashCode;
+  int get hashCode => savedProperty_upsert.hashCode;
   
 
   Map<String, dynamic> toJson() {
     Map<String, dynamic> json = {};
-    if (user_update != null) {
-      json['user_update'] = user_update!.toJson();
-    }
+    json['savedProperty_upsert'] = savedProperty_upsert.toJson();
     return json;
   }
 
   SavePropertyData({
-    this.user_update,
+    required this.savedProperty_upsert,
   });
 }
 

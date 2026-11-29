@@ -17,12 +17,46 @@ class GetMySavedPropertyIdsVariablesBuilder {
 }
 
 @immutable
-class GetMySavedPropertyIdsUser {
-  final List<String>? savedPropertyIds;
-  GetMySavedPropertyIdsUser.fromJson(dynamic json):
+class GetMySavedPropertyIdsSavedProperties {
+  final String propertyId;
+  GetMySavedPropertyIdsSavedProperties.fromJson(dynamic json):
   
-  savedPropertyIds = json['savedPropertyIds'] == null ? null : (json['savedPropertyIds'] as List<dynamic>)
-        .map((e) => nativeFromJson<String>(e))
+  propertyId = nativeFromJson<String>(json['propertyId']);
+  @override
+  bool operator ==(Object other) {
+    if(identical(this, other)) {
+      return true;
+    }
+    if(other.runtimeType != runtimeType) {
+      return false;
+    }
+
+    final GetMySavedPropertyIdsSavedProperties otherTyped = other as GetMySavedPropertyIdsSavedProperties;
+    return propertyId == otherTyped.propertyId;
+    
+  }
+  @override
+  int get hashCode => propertyId.hashCode;
+  
+
+  Map<String, dynamic> toJson() {
+    Map<String, dynamic> json = {};
+    json['propertyId'] = nativeToJson<String>(propertyId);
+    return json;
+  }
+
+  GetMySavedPropertyIdsSavedProperties({
+    required this.propertyId,
+  });
+}
+
+@immutable
+class GetMySavedPropertyIdsData {
+  final List<GetMySavedPropertyIdsSavedProperties> savedProperties;
+  GetMySavedPropertyIdsData.fromJson(dynamic json):
+  
+  savedProperties = (json['savedProperties'] as List<dynamic>)
+        .map((e) => GetMySavedPropertyIdsSavedProperties.fromJson(e))
         .toList();
   @override
   bool operator ==(Object other) {
@@ -33,60 +67,22 @@ class GetMySavedPropertyIdsUser {
       return false;
     }
 
-    final GetMySavedPropertyIdsUser otherTyped = other as GetMySavedPropertyIdsUser;
-    return savedPropertyIds == otherTyped.savedPropertyIds;
-    
-  }
-  @override
-  int get hashCode => savedPropertyIds.hashCode;
-  
-
-  Map<String, dynamic> toJson() {
-    Map<String, dynamic> json = {};
-    if (savedPropertyIds != null) {
-      json['savedPropertyIds'] = savedPropertyIds?.map((e) => nativeToJson<String>(e)).toList();
-    }
-    return json;
-  }
-
-  GetMySavedPropertyIdsUser({
-    this.savedPropertyIds,
-  });
-}
-
-@immutable
-class GetMySavedPropertyIdsData {
-  final GetMySavedPropertyIdsUser? user;
-  GetMySavedPropertyIdsData.fromJson(dynamic json):
-  
-  user = json['user'] == null ? null : GetMySavedPropertyIdsUser.fromJson(json['user']);
-  @override
-  bool operator ==(Object other) {
-    if(identical(this, other)) {
-      return true;
-    }
-    if(other.runtimeType != runtimeType) {
-      return false;
-    }
-
     final GetMySavedPropertyIdsData otherTyped = other as GetMySavedPropertyIdsData;
-    return user == otherTyped.user;
+    return savedProperties == otherTyped.savedProperties;
     
   }
   @override
-  int get hashCode => user.hashCode;
+  int get hashCode => savedProperties.hashCode;
   
 
   Map<String, dynamic> toJson() {
     Map<String, dynamic> json = {};
-    if (user != null) {
-      json['user'] = user!.toJson();
-    }
+    json['savedProperties'] = savedProperties.map((e) => e.toJson()).toList();
     return json;
   }
 
   GetMySavedPropertyIdsData({
-    this.user,
+    required this.savedProperties,
   });
 }
 

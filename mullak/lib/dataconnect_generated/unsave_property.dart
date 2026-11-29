@@ -18,11 +18,13 @@ class UnsavePropertyVariablesBuilder {
 }
 
 @immutable
-class UnsavePropertyUserUpdate {
-  final String id;
-  UnsavePropertyUserUpdate.fromJson(dynamic json):
+class UnsavePropertySavedPropertyDelete {
+  final String businessOwnerId;
+  final String propertyId;
+  UnsavePropertySavedPropertyDelete.fromJson(dynamic json):
   
-  id = nativeFromJson<String>(json['id']);
+  businessOwnerId = nativeFromJson<String>(json['businessOwnerId']),
+  propertyId = nativeFromJson<String>(json['propertyId']);
   @override
   bool operator ==(Object other) {
     if(identical(this, other)) {
@@ -32,31 +34,34 @@ class UnsavePropertyUserUpdate {
       return false;
     }
 
-    final UnsavePropertyUserUpdate otherTyped = other as UnsavePropertyUserUpdate;
-    return id == otherTyped.id;
+    final UnsavePropertySavedPropertyDelete otherTyped = other as UnsavePropertySavedPropertyDelete;
+    return businessOwnerId == otherTyped.businessOwnerId && 
+    propertyId == otherTyped.propertyId;
     
   }
   @override
-  int get hashCode => id.hashCode;
+  int get hashCode => Object.hashAll([businessOwnerId.hashCode, propertyId.hashCode]);
   
 
   Map<String, dynamic> toJson() {
     Map<String, dynamic> json = {};
-    json['id'] = nativeToJson<String>(id);
+    json['businessOwnerId'] = nativeToJson<String>(businessOwnerId);
+    json['propertyId'] = nativeToJson<String>(propertyId);
     return json;
   }
 
-  UnsavePropertyUserUpdate({
-    required this.id,
+  UnsavePropertySavedPropertyDelete({
+    required this.businessOwnerId,
+    required this.propertyId,
   });
 }
 
 @immutable
 class UnsavePropertyData {
-  final UnsavePropertyUserUpdate? user_update;
+  final UnsavePropertySavedPropertyDelete? savedProperty_delete;
   UnsavePropertyData.fromJson(dynamic json):
   
-  user_update = json['user_update'] == null ? null : UnsavePropertyUserUpdate.fromJson(json['user_update']);
+  savedProperty_delete = json['savedProperty_delete'] == null ? null : UnsavePropertySavedPropertyDelete.fromJson(json['savedProperty_delete']);
   @override
   bool operator ==(Object other) {
     if(identical(this, other)) {
@@ -67,23 +72,23 @@ class UnsavePropertyData {
     }
 
     final UnsavePropertyData otherTyped = other as UnsavePropertyData;
-    return user_update == otherTyped.user_update;
+    return savedProperty_delete == otherTyped.savedProperty_delete;
     
   }
   @override
-  int get hashCode => user_update.hashCode;
+  int get hashCode => savedProperty_delete.hashCode;
   
 
   Map<String, dynamic> toJson() {
     Map<String, dynamic> json = {};
-    if (user_update != null) {
-      json['user_update'] = user_update!.toJson();
+    if (savedProperty_delete != null) {
+      json['savedProperty_delete'] = savedProperty_delete!.toJson();
     }
     return json;
   }
 
   UnsavePropertyData({
-    this.user_update,
+    this.savedProperty_delete,
   });
 }
 
