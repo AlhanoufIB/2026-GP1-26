@@ -105,10 +105,14 @@ class _BusinessInfoScreenState extends State<BusinessInfoScreen> {
   String? _validateLocation(String? v) {
     final value = (v ?? '').trim();
     if (value.isEmpty) return null; // optional
-    if (!_lettersOnly.hasMatch(value)) {
-      return 'الحي يجب أن يحتوي على أحرف فقط';
+    if (_districts.isEmpty) {
+      // the list didn't load: fall back to the old letters-only check
+      if (!_lettersOnly.hasMatch(value)) return 'الحي يجب أن يحتوي على أحرف فقط';
+      return null;
     }
-    if (value.length < 2) return 'اكتب حرفين على الأقل';
+    if (!_districts.contains(value)) {
+      return 'اختر الحي من القائمة';
+    }
     return null;
   }
 

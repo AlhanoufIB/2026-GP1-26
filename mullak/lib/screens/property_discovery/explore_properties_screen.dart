@@ -204,7 +204,7 @@ class _ExplorePropertiesScreenState extends State<ExplorePropertiesScreen> {
 
   /// The filter sheet: type chips + budget range + space range.
   Future<void> _openFilterSheet(List<Property> all) async {
-    final types = {for (final p in all) p.propertyType}.toList();
+    final types = PropertyType.all; // same 7 types as the map filter
 
     // fixed slider ends; the very ends mean "no limit" (change them here only)
     const rentMin = 0.0;
