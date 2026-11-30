@@ -31,14 +31,6 @@ part 'list_my_properties.dart';
 
 part 'get_property.dart';
 
-part 'start_chat.dart';
-
-part 'list_my_chats.dart';
-
-part 'send_message.dart';
-
-part 'list_messages.dart';
-
 part 'save_property.dart';
 
 part 'unsave_property.dart';
@@ -129,26 +121,6 @@ class MullakConnector {
   
   GetPropertyVariablesBuilder getProperty ({required String id, }) {
     return GetPropertyVariablesBuilder(dataConnect, id: id,);
-  }
-  
-  
-  StartChatVariablesBuilder startChat ({required String propertyOwnerId, }) {
-    return StartChatVariablesBuilder(dataConnect, propertyOwnerId: propertyOwnerId,);
-  }
-  
-  
-  ListMyChatsVariablesBuilder listMyChats () {
-    return ListMyChatsVariablesBuilder(dataConnect, );
-  }
-  
-  
-  SendMessageVariablesBuilder sendMessage ({required String chatId, required String content, }) {
-    return SendMessageVariablesBuilder(dataConnect, chatId: chatId,content: content,);
-  }
-  
-  
-  ListMessagesVariablesBuilder listMessages ({required String chatId, }) {
-    return ListMessagesVariablesBuilder(dataConnect, chatId: chatId,);
   }
   
   

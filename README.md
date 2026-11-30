@@ -51,7 +51,13 @@ Planned for Release 2:
 
 ```
 2026-GP1-26/
-├── QI_Neighborhood_Data.xlsx     Neighborhood dataset used for model development
+├── QI_Neighborhood_Data.xlsx     Suhail neighborhood dataset (3 districts)
+├── commercial-services-by-category-sub-municipality-and-district-2024.xlsx
+│                                 RCRC commercial locations dataset
+├── Mullak_Heatmap_Data_Preparation.ipynb
+│                                 Data cleaning and integration notebook (Google Colab)
+├── mullak_locations_integrated.csv
+│                                 Cleaned and integrated dataset (2,655 locations)
 └── mullak/                       Flutter application
     ├── lib/
     │   ├── main.dart             App entry point
@@ -73,9 +79,9 @@ Planned for Release 2:
 
 ## Prerequisites
 
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) with Dart 3.11.1 or later
+- A recent [Flutter SDK](https://docs.flutter.dev/get-started/install) with Dart 3.12 or later (run `flutter upgrade` if the build reports an older version). The Android build uses Gradle 9.5.0 and Android Gradle Plugin 9.1.1.
 - Android Studio with the Android SDK, and an Android emulator or a physical Android device
-- [Firebase CLI](https://firebase.google.com/docs/cli) (only needed to deploy schema or rules, or to run the emulators)
+- [Firebase CLI](https://firebase.google.com/docs/cli), installed with `npm install -g firebase-tools` (requires Node.js); only needed to deploy the database schema or Firestore rules
 - Visual Studio Code with the Firebase SQL Connect extension (optional, for editing the database schema)
 
 ---
@@ -124,15 +130,28 @@ The data is used for academic, non-commercial purposes only.
 
 ## Generative AI Disclosure
 
-In accordance with the IT496 Generative AI policy, this section discloses the use of Claude (Anthropic) in the development of the Mullak application source code. A complete declaration covering both the report and the code is provided in the *Generative AI Use Disclosure* section of the Release 1 project report.
+In accordance with the IT496 Generative AI policy, this section discloses the use of generative AI in the development of the Mullak source code. A complete declaration covering both the report and the code is provided in the *Generative AI Use Disclosure* section of the Release 1 project report.
 
-**Purpose:** Routine code assistance, including user interface improvements, input validation, and unit tests.
+**Tools:** Claude Opus 5.5 (Anthropic) for code assistance and debugging; ChatGPT (OpenAI, GPT-6) for explanations and guidance only (no code is listed for it below).
 
-**Components affected:** Files within `lib/screens/`, `lib/services/`, `lib/models/`, and `test/`.
+**Purpose:** Routine code assistance for changes requested by the team, including user interface improvements, input validation, database schema changes, build configuration, unit tests, and help with debugging errors.
 
-**Extent of use:** AI suggested code for specific UI improvements, validation logic, and tests requested by the team. The team adapted, integrated, and tested all suggested code within the application.
+### Components affected
+
+| Area | Files | What AI assisted with |
+|---|---|---|
+| Input validation | `lib/utils/validators.dart`, `lib/screens/authentication/widgets/` (`field_label.dart`, `labeled_field.dart`, `text_area_field.dart`, `password_rules_checklist.dart`), `signup_screen.dart`, `login_screen.dart` | Phone number, name, password and free-text rules; live password checklist; required-field markers |
+| Report, rating, account and contact screens | `report_problem_screen.dart`, `rate_experience_screen.dart`, `account_screen.dart`, `contact_us_screen.dart`, `lib/widgets/status_banner.dart` | Form validation, unified success and error banners, shared back link |
+| OTP screen (interface only) | `otp_screen.dart`, `lib/services/firebase_auth_service.dart` | Note showing the default test code, and checking the entered code |
+| Property location | `lib/services/reverse_geocode_service.dart`, `lib/screens/property_management/property_form_screen.dart` | Filling the street name from the map pin and checking that the pin is inside the selected district |
+| Saved properties | `dataconnect/schema/schema.gql`, `dataconnect/example/mullak.gql`, `lib/repositories/saved_properties_repository.dart`, `lib/dataconnect_generated/` (saved-property and delete-property files) | Moving saved properties into a separate SAVED_PROPERTY table to match the ER diagram |
+| Schema cleanup | `dataconnect/schema/schema.gql`, `dataconnect/example/mullak.gql`, `lib/dataconnect_generated/generated.dart` | Removing the unused SQL Connect Chat and Message tables (chat is stored in Cloud Firestore) |
+| Build configuration | `android/gradle/wrapper/gradle-wrapper.properties`, `android/settings.gradle.kts` | Upgrading Gradle and the Android Gradle Plugin for the current Flutter version |
+| Unit tests | `test/` | Tests requested by the team |
+| Debugging | Firebase CLI, Flutter, Gradle and VS Code errors | Explaining error messages and suggesting fixes |
+
+**Extent of use:** AI suggested code for specific changes requested by the team. The team reviewed, adapted and integrated all suggested code, deployed the database changes, and tested the affected features on Android emulators and physical devices.
 
 ### Team Responsibility
 
 The project team defined all requirements and design decisions, and reviewed every AI-assisted change before it was merged. The team remains fully responsible for the accuracy, correctness, and originality of the submitted code, and every team member is able to explain the implementation of the components listed above.
-

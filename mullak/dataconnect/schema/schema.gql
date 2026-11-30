@@ -91,23 +91,6 @@ type Recommendation @table(name: "recommendations") @unique(fields: ["requiremen
 }
 
 
-# ---------- 5. CHAT ----------
-type Chat @table(name: "chats") {
-  businessOwner: User!
-  propertyOwner: User!
-}
-
-
-# ---------- 8. MESSAGE ----------
-type Message @table(name: "messages") {
-  chat: Chat!
-  sender: User!                  # user_ID in the relational schema
-  content: String!
-  isRead: Boolean! @default(value: false)
-  sentAt: Timestamp! @default(expr: "request.time")
-}
-
-
 # ---------- 2. REPORT ----------
 type Report @table(name: "reports") {
   user: User!
